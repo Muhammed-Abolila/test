@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static test data</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+    }
+    body {
+      margin: 2rem auto;
+      max-width: 48rem;
+      padding: 0 1rem;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid #ccc;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>Static test data</h1>
+  <p>Hardcoded records for local testing. No network calls.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    const TEST_DATA = [
+      { id: 1, name: "Amina Hassan", role: "Admin", status: "active" },
+      { id: 2, name: "Leo Park", role: "Editor", status: "active" },
+      { id: 3, name: "Sofia Ruiz", role: "Viewer", status: "invited" },
+      { id: 4, name: "Noah Klein", role: "Editor", status: "suspended" },
+      { id: 5, name: "Priya Shah", role: "Admin", status: "active" }
+    ];
+
+    const rows = document.getElementById("rows");
+    for (const item of TEST_DATA) {
+      const tr = document.createElement("tr");
+      for (const key of ["id", "name", "role", "status"]) {
+        const td = document.createElement("td");
+        td.textContent = item[key];
+        tr.appendChild(td);
+      }
+      rows.appendChild(tr);
+    }
+  </script>
+</body>
+</html>
